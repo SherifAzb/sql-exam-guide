@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Exam Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f3ee;--ink:#1b2430;--mut:#5b6672;--line:#d9d4c8;--card:#fffefb;--acc:#0b6e75;--acc2:#b4472f;--code:#10202e;--ok:#e3f1ec;--warn:#fbeadf}
+@media (prefers-color-scheme:dark){:root{--bg:#121a22;--ink:#e6e9ec;--mut:#9aa6b2;--line:#2b3744;--card:#192430;--acc:#5fc4cb;--acc2:#f09a80;--code:#0a131b;--ok:#17332f;--warn:#3a251d}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.9 Cairo,Tahoma,sans-serif}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 16px;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;padding:2px 12px;border-radius:99px;font-size:14px;border:1px solid var(--line)}
+nav a:hover{background:var(--acc);color:#fff}
+header,main{max-width:900px;margin:auto;padding:0 18px}
+header{padding-top:44px}
+h1{font-size:clamp(30px,6vw,48px);font-weight:800;margin:0 0 6px;line-height:1.3}
+h2{font-size:28px;font-weight:800;margin:56px 0 8px;padding-bottom:6px;border-bottom:3px solid var(--acc)}
+h3{font-size:20px;margin:28px 0 4px;color:var(--acc)}
+p{margin:8px 0}
+.sub{color:var(--mut)}
+code,pre,.en{font-family:'JetBrains Mono',Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+
+code{background:rgba(11,110,117,.12);padding:1px 6px;border-radius:5px;font-size:.88em;white-space:nowrap}
+pre{background:var(--code);color:#dfe8ee;padding:14px 16px;border-radius:8px;margin:10px 0;overflow-x:auto;text-align:left;font-size:15px;line-height:1.7;position:relative;white-space:pre}
+.k{color:#ffb86b;font-weight:600}.s{color:#9be28f}.n{color:#7fd0ff}.v{color:#ff8fa3}.c{color:#7f8c99}
+.cp{position:absolute;top:6px;left:6px;font:12px Cairo;background:#ffffff1f;color:#fff;border:0;border-radius:5px;padding:1px 8px;cursor:pointer}
+.box{border-inline-start:5px solid var(--acc);background:var(--ok);padding:10px 16px;border-radius:6px;margin:14px 0}
+.box.w{border-color:var(--acc2);background:var(--warn)}
+.box b:first-child{display:block}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 12px;text-align:start}
+th{background:var(--code);color:#fff}
+td:first-child{direction:ltr;unicode-bidi:isolate;font-family:'JetBrains Mono',monospace;text-align:left}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:16px 0}
+.q>p:first-child{font-weight:600}
+.q .num{display:inline-block;min-width:34px;background:var(--acc);color:#fff;text-align:center;border-radius:6px;margin-inline-end:8px}
+.q .src{direction:ltr;unicode-bidi:isolate;color:var(--mut);font-size:14px;text-align:left}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:600;color:var(--acc2)}
+.bar{display:flex;gap:8px;margin:16px 0}
+.bar button{font:600 15px Cairo;padding:4px 16px;border-radius:8px;border:1px solid var(--acc);background:var(--card);color:var(--acc);cursor:pointer}
+footer{text-align:center;color:var(--mut);padding:50px 0}
+@media(max-width:600px){body{font-size:16px}pre{font-size:13px}}
+@media print{nav,.bar,.cp{display:none}details{display:block}details>*{display:block}}
+.en{font-family:inherit;font-weight:600;display:inline-block;padding:0 .3em;margin:0 .08em;border-radius:5px;background:rgba(11,110,117,.1);line-height:1.6}
+.qh{display:flex;gap:12px;align-items:flex-start}
+.qh .num{flex:none;margin-top:5px}
+.ask{margin:0;font-weight:600;font-size:18px;line-height:2.1}
+.req,.how{font-size:15px}
+.req th,.how th{text-align:start}
+.req td{direction:ltr;text-align:left;unicode-bidi:isolate;font-family:'JetBrains Mono',monospace}
+.how td{vertical-align:top;line-height:1.9}
+.how td:first-child{width:46%;white-space:pre-wrap;word-break:break-word}
+</style>
+<style>body{direction:ltr;text-align:left}td:first-child{font-family:inherit}th,td{vertical-align:top}td code{white-space:pre-wrap}</style></head>
+<body>
+<nav><a href="#how">Read a question</a><a href="#cols">Columns</a><a href="#rows">Filtering</a><a href="#func">Functions</a><a href="#group">Groups</a><a href="#join">Joins</a><a href="#sub">Subqueries</a><a href="#dml">DML</a><a href="#confuse">Confusing pairs</a><a href="#errors">Errors</a></nav>
+<header><h1>SQL Exam Guide: Question → Solution</h1><p>Find the words in the question, then use the matching tool. Covers Labs 1, 2, 4, 5, 6, 7 and 8.</p></header><main>
+<h2 id="how">1) How to read any question</h2>
+<div class="tw"><table><tr><th>Ask yourself</th><th>Write</th></tr><tr><td>What should be displayed?</td><td><code>SELECT</code></td></tr><tr><td>Which table(s) hold it?</td><td><code>FROM</code> / <code>JOIN</code></td></tr><tr><td>Which single rows are wanted?</td><td><code>WHERE</code></td></tr><tr><td>"For each …"?</td><td><code>GROUP BY</code></td></tr><tr><td>A condition on a total, average or count?</td><td><code>HAVING</code></td></tr><tr><td>"Sort / order"?</td><td><code>ORDER BY</code> (always last)</td></tr><tr><td>Compared with a value you do not know yet?</td><td>Subquery</td></tr></table></div>
+<pre dir="ltr">SELECT   columns
+FROM     table  JOIN other ON (...)
+WHERE    row condition
+GROUP BY column
+HAVING   group condition
+ORDER BY column;</pre>
+<h2 id="cols">2) Choosing columns (Lab 1)</h2>
+<div class="tw"><table><tr><th>If the question says…</th><th>Use</th><th>Example</th></tr><tr><td>display all data / all columns</td><td><code>*</code></td><td><code>SELECT * FROM departments</code></td></tr><tr><td>unique / different / without duplicates</td><td><code>DISTINCT</code></td><td><code>SELECT DISTINCT job_id</code></td></tr><tr><td>label / name the column</td><td>alias</td><td><code>salary*12 "Annual Salary"</code></td></tr><tr><td>concatenated / "X earns Y"</td><td><code>||</code></td><td><code>last_name || ', ' || job_id</code></td></tr><tr><td>structure of the table</td><td><code>DESCRIBE</code></td><td><code>DESC employees</code></td></tr></table></div>
+<h2 id="rows">3) Filtering and sorting (Lab 2)</h2>
+<div class="tw"><table><tr><th>If the question says…</th><th>Use</th><th>Example</th></tr><tr><td>more than / less than</td><td><code>></code> <code>&lt;</code></td><td><code>salary > 12000</code></td></tr><tr><td>at least / or more · at most</td><td><code>>=</code> <code>&lt;=</code></td><td><code>salary >= 5000</code></td></tr><tr><td>between / in the range</td><td><code>BETWEEN</code> (includes both ends)</td><td><code>BETWEEN 5000 AND 12000</code></td></tr><tr><td>not in the range</td><td><code>NOT BETWEEN</code></td><td><code>NOT BETWEEN 5000 AND 12000</code></td></tr><tr><td>departments 20 or 50 (a list)</td><td><code>IN</code></td><td><code>department_id IN (20,50)</code></td></tr><tr><td>starts with J</td><td><code>LIKE</code></td><td><code>LIKE 'J%'</code></td></tr><tr><td>ends with s / contains u</td><td><code>LIKE</code></td><td><code>LIKE '%s'</code> / <code>LIKE '%u%'</code></td></tr><tr><td>third letter is a</td><td><code>_</code> = one character</td><td><code>LIKE '__a%'</code></td></tr><tr><td>both a and e</td><td>two <code>LIKE</code> with <code>AND</code></td><td><code>LIKE '%a%' AND last_name LIKE '%e%'</code></td></tr><tr><td>has no manager / not assigned</td><td><code>IS NULL</code></td><td><code>manager_id IS NULL</code></td></tr><tr><td>earns commission</td><td><code>IS NOT NULL</code></td><td><code>commission_pct IS NOT NULL</code></td></tr><tr><td>the user enters a value / prompt</td><td><code>&var</code> (APEX: <code>:var</code>)</td><td><code>salary > &amount</code></td></tr><tr><td>ascending / descending / alphabetical</td><td><code>ORDER BY</code> · <code>DESC</code></td><td><code>ORDER BY salary DESC</code></td></tr></table></div>
+<h2 id="func">4) Single-row functions (Lab 5)</h2>
+<div class="tw"><table><tr><th>If the question says…</th><th>Use</th><th>Example</th></tr><tr><td>first letter capital</td><td><code>INITCAP</code></td><td><code>INITCAP(last_name)</code></td></tr><tr><td>regardless of case</td><td><code>LOWER</code> / <code>UPPER</code></td><td><code>LOWER(last_name)='king'</code></td></tr><tr><td>length of the name</td><td><code>LENGTH</code></td><td><code>LENGTH(last_name)</code></td></tr><tr><td>first 3 letters / part of a text</td><td><code>SUBSTR</code></td><td><code>SUBSTR(last_name,1,3)</code></td></tr><tr><td>position of a letter</td><td><code>INSTR</code></td><td><code>INSTR(last_name,'a')</code></td></tr><tr><td>left-padded / right-padded</td><td><code>LPAD</code> / <code>RPAD</code></td><td><code>LPAD(salary,15,'$')</code></td></tr><tr><td>whole number / 2 decimal places</td><td><code>ROUND</code></td><td><code>ROUND(x)</code> / <code>ROUND(x,2)</code></td></tr><tr><td>round up</td><td><code>CEIL</code></td><td><code>CEIL(45.2)</code> → 46</td></tr><tr><td>truncate / without rounding</td><td><code>TRUNC</code></td><td><code>TRUNC(45.9)</code> → 45</td></tr><tr><td>remainder</td><td><code>MOD</code></td><td><code>MOD(salary,5000)</code></td></tr><tr><td>today / current date</td><td><code>SYSDATE</code></td><td><code>SELECT SYSDATE FROM dual</code></td></tr><tr><td>number of months employed</td><td><code>MONTHS_BETWEEN</code></td><td><code>MONTHS_BETWEEN(SYSDATE, hire_date)</code></td></tr><tr><td>6 months after hiring</td><td><code>ADD_MONTHS</code></td><td><code>ADD_MONTHS(hire_date,6)</code></td></tr><tr><td>next Friday · last day of month</td><td><code>NEXT_DAY</code> · <code>LAST_DAY</code></td><td><code>NEXT_DAY(hire_date,'FRIDAY')</code></td></tr><tr><td>hired in 2003</td><td>year check</td><td><code>TO_CHAR(hire_date,'YYYY')='2003'</code></td></tr></table></div>
+<h2 id="group">5) Group functions (Lab 6)</h2>
+<div class="tw"><table><tr><th>If the question says…</th><th>Use</th><th>Example</th></tr><tr><td>highest / latest</td><td><code>MAX</code></td><td><code>MAX(salary)</code>, <code>MAX(hire_date)</code></td></tr><tr><td>lowest / earliest</td><td><code>MIN</code></td><td><code>MIN(salary)</code></td></tr><tr><td>total salary</td><td><code>SUM</code></td><td><code>SUM(salary)</code></td></tr><tr><td>average</td><td><code>AVG</code></td><td><code>AVG(salary)</code></td></tr><tr><td>how many / number of</td><td><code>COUNT</code></td><td><code>COUNT(*)</code></td></tr><tr><td>how many different managers</td><td><code>COUNT(DISTINCT)</code></td><td><code>COUNT(DISTINCT manager_id)</code></td></tr><tr><td>treat no commission as zero</td><td><code>NVL</code></td><td><code>AVG(NVL(commission_pct,0))</code></td></tr><tr><td>for each department / job / manager</td><td><code>GROUP BY</code></td><td><code>GROUP BY department_id</code></td></tr><tr><td>show only groups where…</td><td><code>HAVING</code></td><td><code>HAVING COUNT(*) > 3</code></td></tr><tr><td>exclude employees / job ids (before grouping)</td><td><code>WHERE</code></td><td><code>WHERE job_id NOT LIKE '%REP%'</code></td></tr><tr><td>one column per department (matrix)</td><td><code>SUM(DECODE())</code></td><td><code>SUM(DECODE(department_id,50,salary))</code></td></tr><tr><td>how many in each year, one row</td><td><code>SUM(DECODE())</code></td><td><code>SUM(DECODE(TO_CHAR(hire_date,'YYYY'),'2005',1,0))</code></td></tr></table></div>
+<h2 id="join">6) Joins (Lab 8)</h2>
+<div class="tw"><table><tr><th>If the question says…</th><th>Use</th><th>Example</th></tr><tr><td>columns come from two tables</td><td><code>JOIN … ON</code></td><td><code>e JOIN departments d ON (e.department_id=d.department_id)</code></td></tr><tr><td>use a natural join</td><td><code>NATURAL JOIN</code></td><td><code>locations NATURAL JOIN countries</code></td></tr><tr><td>join using one named column</td><td><code>USING</code></td><td><code>JOIN departments USING (department_id)</code></td></tr><tr><td>employee and his manager</td><td>self-join</td><td><code>w.manager_id = m.employee_id</code></td></tr><tr><td>salary falls in a range in another table</td><td>non-equijoin</td><td><code>ON e.salary BETWEEN j.min_salary AND j.max_salary</code></td></tr><tr><td>ALL employees, even without a department</td><td><code>LEFT OUTER JOIN</code> (employees on the left)</td><td><code>employees e LEFT OUTER JOIN departments d ON …</code></td></tr><tr><td>all departments, even empty ones</td><td><code>RIGHT OUTER JOIN</code></td><td><code>employees e RIGHT OUTER JOIN departments d ON …</code></td></tr><tr><td>everything from both sides</td><td><code>FULL OUTER JOIN</code></td><td><code>FULL OUTER JOIN … ON …</code></td></tr><tr><td>every combination</td><td><code>CROSS JOIN</code></td><td><code>employees CROSS JOIN departments</code></td></tr></table></div>
+<h2 id="sub">7) Subqueries (Lab 7)</h2>
+<div class="tw"><table><tr><th>If the question says…</th><th>Use</th><th>Example</th></tr><tr><td>more than the average</td><td>subquery</td><td><code>salary > (SELECT AVG(salary) FROM employees)</code></td></tr><tr><td>same department as Zlotkey</td><td>subquery (add <code>&lt;></code> to exclude him)</td><td><code>department_id = (SELECT department_id … )</code></td></tr><tr><td>hired after Davies</td><td>subquery</td><td><code>hire_date > (SELECT hire_date … )</code></td></tr><tr><td>subquery may return many rows</td><td><code>IN</code></td><td><code>department_id IN (SELECT … )</code></td></tr><tr><td>more than ANY of them (more than the lowest)</td><td><code>> ANY</code></td><td><code>salary > ANY (SELECT …)</code></td></tr><tr><td>more than ALL of them (more than the highest)</td><td><code>> ALL</code></td><td><code>salary > ALL (SELECT …)</code></td></tr><tr><td>who is NOT a manager</td><td><code>NOT IN</code> + remove NULLs</td><td><code>NOT IN (SELECT manager_id … WHERE manager_id IS NOT NULL)</code></td></tr></table></div>
+<h2 id="dml">8) DML and transactions (Lab 4)</h2>
+<div class="tw"><table><tr><th>If the question says…</th><th>Use</th><th>Example</th></tr><tr><td>add / insert a new employee</td><td><code>INSERT</code></td><td><code>INSERT INTO t (cols) VALUES (…)</code></td></tr><tr><td>copy rows from another table</td><td><code>INSERT</code> + <code>SELECT</code> (no <code>VALUES</code>)</td><td><code>INSERT INTO t SELECT …</code></td></tr><tr><td>create a copy of a table</td><td><code>CREATE TABLE AS</code></td><td><code>CREATE TABLE copy_emp AS SELECT * FROM employees</code></td></tr><tr><td>change / modify / transfer</td><td><code>UPDATE</code></td><td><code>UPDATE t SET col = v WHERE …</code></td></tr><tr><td>remove some rows</td><td><code>DELETE</code></td><td><code>DELETE FROM t WHERE …</code></td></tr><tr><td>remove all rows, keep the table</td><td><code>TRUNCATE</code></td><td><code>TRUNCATE TABLE t</code></td></tr><tr><td>make changes permanent</td><td><code>COMMIT</code></td><td><code>COMMIT;</code></td></tr><tr><td>undo changes</td><td><code>ROLLBACK</code></td><td><code>ROLLBACK;</code></td></tr><tr><td>undo only part</td><td><code>SAVEPOINT</code></td><td><code>SAVEPOINT a; … ROLLBACK TO a;</code></td></tr><tr><td>lock the selected rows</td><td><code>FOR UPDATE</code></td><td><code>SELECT … FOR UPDATE</code></td></tr></table></div>
+<h2 id="confuse">9) Confusing pairs</h2>
+<div class="tw"><table><tr><th>Pair</th><th>Difference</th></tr><tr><td><code>WHERE</code> / <code>HAVING</code></td><td><code>WHERE</code> filters rows before grouping. <code>HAVING</code> filters groups and can use <code>SUM</code>, <code>COUNT</code>, <code>AVG</code>.</td></tr><tr><td><code>IN</code> / <code>BETWEEN</code></td><td><code>IN (5,10)</code> means 5 or 10. <code>BETWEEN 5 AND 10</code> means everything from 5 to 10.</td></tr><tr><td><code>=</code> / <code>IN</code></td><td><code>=</code> for one value. <code>IN</code> for several values or a multi-row subquery.</td></tr><tr><td><code>= NULL</code> / <code>IS NULL</code></td><td><code>= NULL</code> never matches. Always <code>IS NULL</code>.</td></tr><tr><td><code>' '</code> / <code>" "</code></td><td>Single quotes for text and dates. Double quotes for column aliases.</td></tr><tr><td><code>AND</code> / <code>OR</code></td><td>"Matos <b>and</b> Taylor" means either name: <code>IN</code> or <code>OR</code>. "both a <b>and</b> e in one name" means <code>AND</code>. <code>AND</code> runs before <code>OR</code>.</td></tr><tr><td><code>%</code> / <code>_</code></td><td><code>%</code> any number of characters. <code>_</code> exactly one.</td></tr><tr><td><code>COUNT(*)</code> / <code>COUNT(col)</code></td><td>All rows / only non-null values.</td></tr><tr><td><code>ROUND</code> / <code>TRUNC</code> / <code>CEIL</code></td><td>Nearest / cut / always up.</td></tr><tr><td><code>||</code> / <code>CONCAT</code></td><td><code>||</code> joins any number of values. <code>CONCAT</code> takes exactly two.</td></tr><tr><td><code>DELETE</code> / <code>TRUNCATE</code> / <code>DROP</code></td><td>Some or all rows, can roll back / all rows, no rollback / removes the table itself.</td></tr><tr><td><code>ANY</code> / <code>ALL</code></td><td>At least one value / every value.</td></tr><tr><td><code>ON</code> / <code>USING</code></td><td><code>ON</code> takes a full condition. <code>USING</code> takes a column name, with no table prefix.</td></tr></table></div>
+<h2 id="errors">10) Common errors</h2>
+<div class="tw"><table><tr><th>Error</th><th>Usual cause</th></tr><tr><td>ORA-00937 / ORA-00979</td><td>A normal column next to a group function and missing from <code>GROUP BY</code></td></tr><tr><td>ORA-00934</td><td>Group function used in <code>WHERE</code></td></tr><tr><td>ORA-01427</td><td><code>=</code> with a subquery that returns many rows</td></tr><tr><td>ORA-00918</td><td>Ambiguous column: add the table alias</td></tr><tr><td>ORA-00923</td><td>Missing comma, or alias with spaces without <code>" "</code></td></tr><tr><td>ORA-00904</td><td>Wrong column name, or text without quotes</td></tr></table></div>
+</main>
+<footer>Good luck in your exam.</footer>
+<script>
+document.querySelectorAll('pre').forEach(function(p){
+  var t=p.textContent;
+  var kw='SELECT|FROM|WHERE|ORDER BY|DISTINCT|AND|OR|NOT|IN|BETWEEN|LIKE|IS|NULL|ESCAPE|ASC|DESC|CREATE|TABLE|ALTER|DROP|ADD|MODIFY|COLUMN|CONSTRAINT|PRIMARY KEY|FOREIGN KEY|REFERENCES|UNIQUE|CHECK|DEFAULT|INSERT INTO|VALUES|AS|GRANT|TO|IDENTIFIED BY|USER|READ ONLY|READ WRITE|PURGE|CASCADE|SET|ON DELETE|DESCRIBE|CONNECT|RESOURCE|DBA|SESSION|CASCADE CONSTRAINTS|RENAME|TRUNCATE|FLASHBACK|BEFORE|UPDATE|DELETE|COMMIT|ROLLBACK TO|ROLLBACK|SAVEPOINT|FOR UPDATE|INTO|JOIN|USING|SYSDATE|TO_DATE|GROUP BY|HAVING|BETWEEN|LIKE|IN|IS|NULL|JOIN|ON|COUNT|SUM|AVG|MIN|MAX|NVL|ROUND|CEIL|TRUNC|LOWER|UPPER|INITCAP|CONCAT|SUBSTR|LENGTH|INSTR|LPAD|RPAD|TRIM|REPLACE|ROUND|TRUNC|MOD|CEIL|MONTHS_BETWEEN|ADD_MONTHS|NEXT_DAY|LAST_DAY|TO_CHAR|NOWAIT|WAIT|WHERE|VARCHAR2|NUMBER|DATE';
+  var re=new RegExp("(--[^\\n]*)|('[^']*')|(\"[^\"]*\")|(&&?\\w+)|\\b("+kw+")\\b|\\b(\\d+(?:\\.\\d+)?)\\b","g");
+  var h=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  h=h.replace(/(--[^\n]*)|('[^'\n]*')|("[^"\n]*")|(&amp;&amp;?\w+)|\b(SELECT|FROM|WHERE|ORDER BY|DISTINCT|AND|OR|NOT|IN|BETWEEN|LIKE|IS|NULL|ESCAPE|ASC|DESC|CREATE|TABLE|ALTER|DROP|ADD|MODIFY|COLUMN|CONSTRAINT|PRIMARY KEY|FOREIGN KEY|REFERENCES|UNIQUE|CHECK|DEFAULT|INSERT INTO|VALUES|AS|GRANT|TO|IDENTIFIED BY|USER|READ ONLY|READ WRITE|PURGE|CASCADE|SET|ON DELETE|DESCRIBE|CONNECT|RESOURCE|DBA|SESSION|CASCADE CONSTRAINTS|RENAME|TRUNCATE|FLASHBACK|BEFORE|UPDATE|DELETE|COMMIT|ROLLBACK TO|ROLLBACK|SAVEPOINT|FOR UPDATE|INTO|JOIN|USING|SYSDATE|TO_DATE|GROUP BY|HAVING|BETWEEN|LIKE|IN|IS|NULL|JOIN|ON|COUNT|SUM|AVG|MIN|MAX|NVL|ROUND|CEIL|TRUNC|LOWER|UPPER|INITCAP|CONCAT|SUBSTR|LENGTH|INSTR|LPAD|RPAD|TRIM|REPLACE|ROUND|TRUNC|MOD|CEIL|MONTHS_BETWEEN|ADD_MONTHS|NEXT_DAY|LAST_DAY|TO_CHAR|NOWAIT|WAIT|WHERE|VARCHAR2|NUMBER|DATE)\b|\b(\d+(?:\.\d+)?)\b/g,
+    function(m,c,s,d,v,k,n){
+      if(c)return '<span class="c">'+c+'</span>';
+      if(s||d)return '<span class="s">'+(s||d)+'</span>';
+      if(v)return '<span class="v">'+v+'</span>';
+      if(k)return '<span class="k">'+k+'</span>';
+      if(n)return '<span class="n">'+n+'</span>';
+      return m;
+    });
+  p.innerHTML=h;
+  var b=document.createElement('button');b.className='cp';b.textContent='Copy';
+  b.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1200)})};
+  p.appendChild(b);
+});
+function toggleAll(o){document.querySelectorAll('details').forEach(function(d){d.open=o})}
+</script>
+</body>
+</html>
